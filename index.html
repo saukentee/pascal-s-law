@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PISA Форматындағы Тест: Паскаль заңы</title>
+    <style>
+        :root {
+            --primary-color: #0284c7;
+            --primary-dark: #0369a1;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #cbd5e1;
+            --error-bg: #fff1f2;
+            --error-border: #fecdd3;
+            --error-text: #be123c;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+            --success-text: #15803d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .task-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .task-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        .task-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 16px;
+        }
+
+        .badge-score {
+            background-color: #e0f2fe;
+            color: var(--primary-dark);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .task-instruction {
+            font-style: italic;
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #f8fafc;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            accent-color: var(--primary-color);
+            width: 18px;
+            height: 18px;
+        }
+
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            margin-top: 5px;
+            resize: vertical;
+        }
+
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .feedback.error {
+            background-color: var(--error-bg);
+            border: 1px solid var(--error-border);
+            color: var(--error-text);
+            display: block;
+        }
+
+        .feedback.success {
+            background-color: var(--success-bg);
+            border: 1px solid var(--success-border);
+            color: var(--success-text);
+            display: block;
+        }
+
+        /* Table styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--text-color);
+        }
+
+        .cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .draggable-card {
+            background: white;
+            border: 1px dashed var(--border-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-num {
+            background: #e2e8f0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .calc-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .calc-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Физика пәнінен PISA форматындағы тапсырмалар</h1>
+        <p>Тақырып: <strong>Паскаль заңы</strong></p>
+    </header>
+
+    <!-- 1-тапсырма: Деректі оқу -->
+    <div class="task-card">
+        <div class="task-header">
+            <div class="task-title">
+                <div class="task-number">1</div>
+                <span>Деректі оқу</span>
+            </div>
+            <div class="badge-score">2 балл</div>
+        </div>
+        <p class="task-instruction">Кестені сүйеніп, дұрыс жауапты таңдаңыз.</p>
+        
+        <p><strong>Мәтін мен дерек:</strong> Суға батырылған әртүрлі тереңдіктегі гидростатикалық қысымның өлшеу нәтижелері кестеде берілген. Қай тереңдікте қысым 20 кПа болады? (Судың тығыздығы $\rho = 1000 \, кг/м^3$, $g = 10 \, Н/кг$)</p>
+        
+        <table>
+            <tr>
+                <th>Тереңдік ($h$, м)</th>
+                <th>Қысым ($p$, кПа)</th>
+            </tr>
+            <tr><td>1</td><td>10</td></tr>
+            <tr><td>2</td><td>20</td></tr>
+            <tr><td>3</td><td>30</td></tr>
+        </table>
+        <br>
+
+        <div class="options-group">
+            <label class="option-label"><input type="radio" name="q1" value="a"> 1 метр тереңдікте</label>
+            <label class="option-label"><input type="radio" name="q1" value="b"> 2 метр тереңдікте</label>
+            <label class="option-label"><input type="radio" name="q1" value="c"> 3 метр тереңдікте</label>
+            <label class="option-label"><input type="radio" name="q1" value="d"> 4 метр тереңдікте</label>
+        </div>
+
+        <label for="q1-reason"><strong>Қысқаша дәлел:</strong></label>
+        <textarea id="q1-reason" rows="2" placeholder="Дәлеліңізді жазыңыз..."></textarea>
+
+        <button class="button btn" onclick="checkTask1()">Тексеру</button>
+        <div id="feedback-1" class="feedback"></div>
+    </div>
+
+    <!-- 2-тапсырма: Себеп-салдар реттілігі -->
+    <div class="task-card">
+        <div class="task-header">
+            <div class="task-title">
+                <div class="task-number">2</div>
+                <span>Себеп-салдар реттілігі</span>
+            </div>
+            <div class="badge-score">4 балл</div>
+        </div>
+        <p class="task-instruction">Гидравликалық престің жұмыс істеу принципінің логикалық тізбегін реттеңіз (сандық ретті көрсетіңіз).</p>
+        
+        <div class="cards-container">
+            <div class="draggable-card"><span class="step-num">1</span> <input type="text" style="width: 60px;" placeholder="Реті" id="step-a"> Кіші поршеньге күш түсіріледі</div>
+            <div class="draggable-card"><span class="step-num">2</span> <input type="text" style="width: 60px;" placeholder="Реті" id="step-b"> Сұйықтық арқылы қысым барлық бағытқа бірдей беріледі</div>
+            <div class="draggable-card"><span class="step-num">3</span> <input type="text" style="width: 60px;" placeholder="Реті" id="step-c"> Сұйықтық ішіндегі қысым өзгереді</div>
+            <div class="draggable-card"><span class="step-num">4</span> <input type="text" style="width: 60px;" placeholder="Реті" id="step-d"> Үлкен поршень тарапынан үлкен күш пайда болып, жүк көтеріледі</div>
+        </div>
+
+        <button class="button btn" onclick="checkTask2()">Ретін тексеру</button>
+        <div id="feedback-2" class="feedback"></div>
+    </div>
+
+    <!-- 3-тапсырма: Есептеу -->
+    <div class="task-card">
+        <div class="task-header">
+            <div class="task-title">
+                <div class="task-number">3</div>
+                <span>Есептеу</span>
+            </div>
+            <div class="badge-score">4 балл</div>
+        </div>
+        <p class="task-instruction">Формулаларды қолданып есеп шығарыңыз.</p>
+        
+        <p><strong>Шарт:</strong> Гидравликалық машинаның кіші поршенінің ауданы $2 \, см^2$, ал үлкен поршенінің ауданы $200 \, см^2$. Кіші поршеньге $10 \, Н$ күш әсер етсе, үлкен поршень қандай күш түсіреді?</p>
+
+        <div class="calc-box">
+            <div class="calc-row">
+                <div><strong>Берілгені:</strong><br>$S_1 = 2 \, см^2$<br>$S_2 = 200 \, см^2$<br>$F_1 = 10 \, Н$</div>
+                <div><strong>Формуласы:</strong><br>$\frac{F_1}{S_1} = \frac{F_2}{S_2} \implies F_2 = \frac{F_1 \cdot S_2}{S_1}$</div>
+            </div>
+        </div>
+
+        <label><strong>Жауап ($F_2$, Н):</strong></label>
+        <input type="text" id="calc-ans" placeholder="Сандық мәнін жазыңыз">
+
+        <button class="button btn" onclick="checkTask3()">Тексеру</button>
+        <div id="feedback-3" class="feedback"></div>
+    </div>
+
+    <!-- 4-тапсырма: Техникада қолдану -->
+    <div class="task-card">
+        <div class="task-header">
+            <div class="task-title">
+                <div class="task-number">4</div>
+                <span>Техникада қолдану</span>
+            </div>
+            <div class="badge-score">6 балл</div>
+        </div>
+        <p class="task-instruction">Құрылғыларды Паскаль заңына қатысты және қатыссыз деп екі топқа бөліңіз.</p>
+        
+        <p>Құрылғылар тізімі: <em>Гидравликалық пресс, Су құбыры жүйесі, Электр шамы, Автомобиль көтергіші, Магниттік компас, Көлік тежеу жүйесі</em></p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+            <div>
+                <label><strong>Паскаль заңына қатысты (үтірмен бөліп жазыңыз):</strong></label>
+                <input type="text" id="tech-rel" placeholder="Мысалы: Пресс, су құбыры...">
+            </div>
+            <div>
+                <label><strong>Паскаль заңына қатыссыз (үтірмен бөліп жазыңыз):</strong></label>
+                <input type="text" id="tech-unrel" placeholder="Мысалы: Шам, компас...">
+            </div>
+        </div>
+
+        <button class="button btn" onclick="checkTask4()">Жіктеуді тексеру</button>
+        <div id="feedback-4" class="feedback"></div>
+    </div>
+
+    <!-- 5-тапсырма: Ұсыныс беру -->
+    <div class="task-card">
+        <div class="task-header">
+            <div class="task-title">
+                <div class="task-number">5</div>
+                <span>Ұсыныс беру</span>
+            </div>
+            <div class="badge-score">2 балл</div>
+        </div>
+        <p class="task-instruction">Проблемалық жағдаятты шешуге арналған ашық сұрақ.</p>
+        
+        <p><strong>Проблема:</strong> Гидравликалық көтергіш жұмыс барысында көтеретін жүгінің салмағы төмендеп кетті. Тексеру кезінде жүйе құбырларында ауа қалдықтары бар екені анықталды. Бұл мәселені қалай шешуге болады?</p>
+
+        <label for="suggestion-text"><strong>Сіздің ұсынысыңыз:</strong></label>
+        <textarea id="suggestion-text" rows="3" placeholder="Шешу жолдарын жазыңыз..."></textarea>
+
+        <button class="button btn" onclick="checkTask5()">Жіберу</button>
+        <div id="feedback-5" class="feedback"></div>
+    </div>
+
+    <!-- 6-тапсырма: Талдау картасы -->
+    <div class="task-card">
+        <div class="task-header">
+            <div class="task-title">
+                <div class="task-number">6</div>
+                <span>PISA талдау картасы</span>
+            </div>
+            <div class="badge-score">2 балл</div>
+        </div>
+        <p class="task-instruction">Тапсырмаларды тиісті құзыреттілікке сәйкестендіріңіз.</p>
+        
+        <table>
+            <tr>
+                <th>Құзыреттілік</th>
+                <th>Сәйкес келетін тапсырма нөмірі</th>
+            </tr>
+            <tr>
+                <td>Деректерді түсіндіру (кесте/график)</td>
+                <td><input type="text" id="map-1" placeholder="Мысалы: 1"></td>
+            </tr>
+            <tr>
+                <td>Құбылысты ғылыми түсіндіру</td>
+                <td><input type="text" id="map-2" placeholder="Мысалы: 2 немесе 4"></td>
+            </tr>
+            <tr>
+                <td>Білімді өмірде/техникада қолдану</td>
+                <td><input type="text" id="map-3" placeholder="Мысалы: 3 немесе 5"></td>
+            </tr>
+        </table>
+
+        <button class="button btn" onclick="checkTask6()">Картаны тексеру</button>
+        <div id="feedback-6" class="feedback"></div>
+    </div>
+</div>
+
+<script>
+    function checkTask1() {
+        const selected = document.querySelector('input[name="q1"]:checked');
+        const reason = document.getElementById('q1-reason').value.trim();
+        const fb = document.getElementById('feedback-1');
+        
+        if (!selected) {
+            fb.className = "feedback error";
+            fb.innerText = "Дұрыс емес, қайта тексеріңіз: Жауап нұсқасын таңдаңыз.";
+            return;
+        }
+
+        if (selected.value === 'b' && reason.length > 5) {
+            fb.className = "feedback success";
+            fb.innerText = "Тамаша! Кестедегі дерек бойынша 2 метр тереңдікте қысым 20 кПа-ға тең.";
+        } else {
+            fb.className = "feedback error";
+            fb.innerText = "Дұрыс емес, қайта тексеріңіз: Кестедегі 2-ші жолға назар аударыңыз немесе дәлелді толық жазыңыз.";
+        }
+    }
+
+    function checkTask2() {
+        const s1 = document.getElementById('step-a').value.trim();
+        const s2 = document.getElementById('step-b').value.trim();
+        const s3 = document.getElementById('step-c').value.trim();
+        const s4 = document.getElementById('step-d').value.trim();
+        const fb = document.getElementById('feedback-2');
+
+        if (s1 === '1' && s2 === '3' && s3 === '2' && s4 === '4') {
+            fb.className = "feedback success";
+            fb.innerText = "Дұрыс! Себеп-салдар тізбегі дәл құрылған.";
+        } else {
+            fb.className = "feedback error";
+            fb.innerText = "Дұрыс емес, қайта тексеріңіз: Логикалық тізбектің реттілігін қайта қараңыз (Күш -> Қысымның өзгеруі -> Заңның берілуі -> Нәтиже).";
+        }
+    }
+
+    function checkTask3() {
+        const ans = document.getElementById('calc-ans').value.trim();
+        const fb = document.getElementById('feedback-3');
+
+        if (ans === '1000' || ans === '1000 Н') {
+            fb.className = "feedback success";
+            fb.innerText = "Құттықтаймыз! Есеп дұрыс шығарылды: F2 = (10 * 200) / 2 = 1000 Н.";
+        } else {
+            fb.className = "feedback error";
+            fb.innerText = "Дұрыс емес, қайта тексеріңіз: Формуланы дұрыс қолданып, есептеуді қайталаңыз.";
+        }
+    }
+
+    function checkTask4() {
+        const rel = document.getElementById('tech-rel').value.toLowerCase();
+        const unrel = document.getElementById('tech-unrel').value.toLowerCase();
+        const fb = document.getElementById('feedback-4');
+
+        const hasRel = rel.includes('пресс') || rel.includes('су құбыры') || rel.includes('көтергіш') || rel.includes('тежеу');
+        const hasUnrel = unrel.includes('шам') || unrel.includes('компас');
+
+        if (hasRel && hasUnrel) {
+            fb.className = "feedback success";
+            fb.innerText = "Дұрыс! Құрылғылар дұрыс топтастырылған.";
+        } else {
+            fb.className = "feedback error";
+            fb.innerText = "Дұрыс емес, қайта тексеріңіз: Құрылғылардың Паскаль заңына қатысын анықтауда қателік бар.";
+        }
+    }
+
+    function checkTask5() {
+        const text = document.getElementById('suggestion-text').value.trim();
+        const fb = document.getElementById('feedback-5');
+
+        if (text.length > 10) {
+            fb.className = "feedback success";
+            fb.innerText = "Жақсы ұсыныс! Жүйеден ауаны шығарып (сорғытып), сұйықтық деңгейін толықтыру арқылы бұл мәселені шешуге болады.";
+        } else {
+            fb.className = "feedback error";
+            fb.innerText = "Дұрыс емес, қайта тексеріңіз: Ұсынысыңызды толығырақ және жүйелі түрде жазыңыз.";
+        }
+    }
+
+    function checkTask6() {
+        const m1 = document.getElementById('map-1').value.trim();
+        const m2 = document.getElementById('map-2').value.trim();
+        const m3 = document.getElementById('map-3').value.trim();
+        const fb = document.getElementById('feedback-6');
+
+        if (m1 === '1' && (m2 === '2' || m2 === '4') && (m3 === '3' || m3 === '5')) {
+            fb.className = "feedback success";
+            fb.innerText = "Керемет! Тапсырмалар құзыреттіліктерге толық сәйкестендірілді.";
+        } else {
+            fb.className = "feedback error";
+            fb.innerText = "Дұрыс емес, қайта тексеріңіз: Тапсырма нөмірлері мен құзыреттіліктердің сәйкестігін тексеріңіз.";
+        }
+    }
+</script>
+
+</body>
+</html>
